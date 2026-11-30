@@ -496,7 +496,7 @@ function hairFront(G,s){
   if (h==='twists'){ crop(); for (let i=0;i<9;i++){ const a = Math.PI*1.1+i*(Math.PI*.8/8); fill(capsule([X(Math.cos(a)*.82),Y(Math.sin(a)*.86)],[X(Math.cos(a)*1.18+(i%2?.05:-.05)),Y(Math.sin(a)*1.3)],G.Rx*.11,G.Rx*.08)); } for (let i=0;i<7;i++){ const u = -.6+i*.2; fill(capsule([X(u*.8),Y(-.88)],[X(u+(i%2?.09:-.09)),Y(-.66-(i%2)*.05)],G.Rx*.095,G.Rx*.075)); } }
   if (h==='afro'){ crop(); for (let i=0;i<13;i++){ const a = Math.PI*.98+i*(Math.PI*1.04/12); blob(Math.cos(a)*1.08,-.42+Math.sin(a)*.94,.2); } for (let i=0;i<8;i++){ const u = -.77+i*.22; blob(u,-.78-(1-u*u)*.14,.2); } }
   if (h==='nago'){ buzz(.3); for (const u of [-.78,-.47,-.16,.16,.47,.78]) for (let i=0;i<8;i++){ const k = i/7, x = u*(1-.45*k*k), y = -.62-.5*k*(1-u*u*.35); fill(ell(X(x+(i%2?.018:-.018)),Y(y),G.Rx*.085,G.Ry*.052,u*.8+(i%2?.5:-.5))); } }
-  if (h==='boxbraids'){ partedAlto(K); const n = K.n_(14); for (const d of [-1,1]) for (const off of [0,.19]) for (let j=0;j<n;j++){ const k = j*13/(n-1); fill(ell(X(d*(1.0+off+k*.012)+(j%2?.025:-.025)),Y(-.32+k*.155+off),G.Rx*.075,G.Ry*.11,d*(j%2?.45:-.45))); } }
+  if (h==='boxbraids'){ partedAlto(G,K); const n = K.n_(14); for (const d of [-1,1]) for (const off of [0,.19]) for (let j=0;j<n;j++){ const k = j*13/(n-1); fill(ell(X(d*(1.0+off+k*.012)+(j%2?.025:-.025)),Y(-.32+k*.155+off),G.Rx*.075,G.Ry*.11,d*(j%2?.45:-.45))); } }
   if (false){ buzz(.3); shape(['M',-.86,-.55],['C',-1.05,-1.15,-.4,-1.55,.3,-1.42],['C',1.0,-1.35,1.25,-.85,1.0,-.38],['C',.8,-.72,.2,-.75,-.2,-.68],['Q',-.6,-.62,-.86,-.55]); }
   if (h==='samurai'){ blob(0,-1.36,.34,.34); buzz(.45); topo(-1.14); el(X(0),Y(-1.12),G.Rx*.2,G.Ry*.065,s.corChapeu); }
   if (h==='mullet') cap();
@@ -527,7 +527,7 @@ function hairFront(G,s){
   if (h==='chiquinhas'){ parted(); for (const d of [-1,1]) el(X(d*1.02),Y(-.32),G.Rx*.14,G.Ry*.17,s.corChapeu); }
   if (h==='rabo') el(X(.86),Y(-.68),G.Rx*.15,G.Ry*.17,s.corChapeu);
   if (h==='coque'){ blob(0,-1.34,.46,.42); shape(['M',-1.05,.08],['C',-1.2,-.9,-.6,-1.2,0,-1.18],['C',.6,-1.2,1.2,-.9,1.05,.08],['Q',.88,-.6,.3,-.68],['Q',0,-.74,-.3,-.68],['Q',-.88,-.6,-1.05,.08]); }
-  if (h==='trancas'){ partedAlto(K); const n = K.n_(8); for (const d of [-1,1]){ for (let i=0;i<n;i++){ const k = i*7/(n-1); fill(ell(X(d*(1.15+(i%2?.045:-.045))),Y(.08+k*.22),G.Rx*(.2-k*.008),G.Ry*.17,d*(i%2?.5:-.5))); } el(X(d*1.15),Y(1.82),G.Rx*.12,G.Ry*.07,s.corChapeu); blob(d*1.15,1.96,.1,.14); } }
+  if (h==='trancas'){ partedAlto(G,K); const n = K.n_(8); for (const d of [-1,1]){ for (let i=0;i<n;i++){ const k = i*7/(n-1); fill(ell(X(d*(1.15+(i%2?.045:-.045))),Y(.08+k*.22),G.Rx*(.2-k*.008),G.Ry*.17,d*(i%2?.5:-.5))); } el(X(d*1.15),Y(1.82),G.Rx*.12,G.Ry*.07,s.corChapeu); blob(d*1.15,1.96,.1,.14); } }
   if (h==='dreads'){ cap(); for (const [u,v] of [[-1.12,.85],[-.98,.45],[.98,.45],[1.12,.85],[-.7,-.28],[.72,-.24]]) fill(capsule([X(u*.55),Y(-.85)],[X(u),Y(v)],G.Rx*.13,G.Rx*.1)); }
 }
 /* caimento: o que aparece atrás da cabeça; cresce com o comprimento */
@@ -771,7 +771,7 @@ function casosNovosFrente(G,s,K,F){
   const brilho = (cmds,al=.5,w=.022) => { g.save(); g.globalAlpha = al; for (const [a,b,c] of cmds) stroke(q => { q.moveTo(X(a[0]),Y(a[1])); q.quadraticCurveTo(X(b[0]),Y(b[1]),X(c[0]),Y(c[1])); }, light, R*w); g.restore(); };
   const lados = () => { for (const d of [-1,1]) shape(['M',d*1.05,.24],['C',d*1.24,-.2,d*1.14,-.72,d*.76,-.9],['Q',d*.9,-.62,d*.84,-.38],['Q',d*.8,-.12,d*.94,-.05],['Q',d*.9,.1,d*1.05,.24]); };
   const careca = () => { g.save(); g.globalAlpha = .28; el(X(-.28),Y(-.74),G.Rx*.28,G.Ry*.11,'#FFFFFF',-.45); g.restore(); };
-  if (!G.baby && TRANCAS_PZ.includes(h)) lateralPezinho(G,s,K,h.startsWith('nago')?.94:1);
+  if (!G.baby && TRANCAS_PZ.includes(h)) lateralPezinho(G,s,K,h.startsWith('nago')?.94:1,h.startsWith('nago')?null:DOMO_PARTIDO);
   if (!degradeRedondo(G,s,K)) corteModa(G,s,K);
   if (!G.baby && DEGRADE_ANTIGOS.includes(h)) costeletaDegrade(G,s,K);
   if (h==='calvo'){ lados(); careca(); }
@@ -782,10 +782,10 @@ function casosNovosFrente(G,s,K,F){
   if (h==='dreadsfinos'){ cap(); for (const d of [-1,1]) for (const [u,v,o] of [[1.0,.95,0],[1.14,1.3,.1],[.9,.4,-.1],[1.24,.75,.2]]) mecha_([d*(.35+o),-.92],[d*u,v],.09,.065); }
   if (h==='dreadscoque'){ cap(); for (let i=0;i<11;i++){ const a = i*TAU/11; mecha_([0,-1.38],[Math.cos(a)*.56,-1.38+Math.sin(a)*.36],.14,.11); } blob(0,-1.4,.34,.27); el(X(0),Y(-1.1),G.Rx*.36,G.Ry*.07,s.corChapeu); }
   if (h==='dreadsrabo'){ cap(); for (const u of [-.7,-.3,.1]) mecha_([u,-.62],[.5,-1.08],.1,.09); el(X(.52),Y(-1.07),G.Rx*.17,G.Ry*.15,s.corChapeu); }
-  if (h==='trancaunica'){ partedAlto(K); const fim = gomos([[.9,-.2],[1.12,.35],[.98,.95],[.78,1.45],[.7,1.9]],.2,.11); el(fim[0],fim[1],G.Rx*.12,G.Ry*.07,s.corChapeu); blob(.69,2.02,.09,.13); }
-  if (h==='trancarabo'){ partedAlto(K); el(X(.42),Y(-1.14),G.Rx*.2,G.Ry*.14,s.corChapeu,.5); }
-  if (h==='trancacoroa'){ partedAlto(K); gomos([[-1.08,-.12],[-.88,-.72],[-.45,-1.08],[0,-1.18],[.45,-1.08],[.88,-.72],[1.08,-.12]],.16,.16,.15); }
-  if (h==='boxcoque'){ partedAlto(K); for (const u of [-.62,-.32,0,.32,.62]) gomos([[u,-.66],[u*.35,-1.15]],.075,.075,.11); blob(0,-1.42,.5,.38); for (let i=0;i<6;i++){ const v = -1.68+i*.1; gomos([[-.42+Math.abs(i-2.5)*.07,v],[.42-Math.abs(i-2.5)*.07,v+.06]],.07,.07,.11); } el(X(0),Y(-1.08),G.Rx*.3,G.Ry*.065,s.corChapeu); }
+  if (h==='trancaunica'){ partedAlto(G,K); const fim = gomos([[.9,-.2],[1.12,.35],[.98,.95],[.78,1.45],[.7,1.9]],.2,.11); el(fim[0],fim[1],G.Rx*.12,G.Ry*.07,s.corChapeu); blob(.69,2.02,.09,.13); }
+  if (h==='trancarabo'){ partedAlto(G,K); el(X(.42),Y(-1.14),G.Rx*.2,G.Ry*.14,s.corChapeu,.5); }
+  if (h==='trancacoroa'){ partedAlto(G,K); gomos([[-1.08,-.12],[-.88,-.72],[-.45,-1.08],[0,-1.18],[.45,-1.08],[.88,-.72],[1.08,-.12]],.16,.16,.15); }
+  if (h==='boxcoque'){ partedAlto(G,K); for (const u of [-.62,-.32,0,.32,.62]) gomos([[u,-.66],[u*.35,-1.15]],.075,.075,.11); blob(0,-1.42,.5,.38); for (let i=0;i<6;i++){ const v = -1.68+i*.1; gomos([[-.42+Math.abs(i-2.5)*.07,v],[.42-Math.abs(i-2.5)*.07,v+.06]],.07,.07,.11); } el(X(0),Y(-1.08),G.Rx*.3,G.Ry*.065,s.corChapeu); }
   if (h==='nagolongo'){ buzz(.3); for (const u of [-.78,-.47,-.16,.16,.47,.78]) gomos([[u,-.6],[u*.82,-.9],[u*.55,-1.1]],.085,.07,.09); }
   if (h==='nagozigue'){ buzz(.3); for (const u of [-.72,-.36,0,.36,.72]) for (let i=0;i<9;i++){ const k = i/8, x = u*(1-.4*k*k)+(Math.floor(i/2)%2?.09:-.09), y = -.62-.5*k*(1-u*u*.35); fill(ell(X(x),Y(y),G.Rx*.085,G.Ry*.055,Math.floor(i/2)%2?.8:-.8)); } }
   if (h==='lisomedio'){ parted(); for (const d of [-1,1]) shape(['M',d*.88,-.45],['C',d*1.28,-.2,d*1.24,.35,d*1.18,.62],['Q',d*1.2,.88,d*1.02,.98],['Q',d*.84,.9,d*.88,.72],['C',d*.98,.4,d*.84,.1,d*.96,-.1],['Q',d*.96,-.28,d*.88,-.45]); brilho([[[-.9,-.45],[-.55,-.95],[0,-1.02]],[[.2,-1.03],[.65,-.9],[.9,-.5]]]); }
@@ -801,23 +801,46 @@ const TRANCAS_PZ = ['nago','nagolongo','nagozigue','trancas','boxbraids','boxcoq
 /* têmpora cheia numa silhueta só, rente à cabeça; o degradê é curto, só no pezinho */
 const PZ_LINHA = [[.84,.14],[.79,-.06],[.76,-.25],[.748,-.44],[.72,-.58],[.58,-.645],[.3,-.682],[0,-.695]];
 function bordaPz(G,v,folga){ const n = G.fn; return Math.pow(Math.max(0,1-Math.pow(Math.min(1,Math.abs(v)),n)),1/n)*(1+folga); }
-function silhuetaPz(G,K){
-  const {X,Y} = K;
-  return path(q => { const folga = v => .008+.075*Math.min(1,Math.max(0,(-v-.12)/.45));
-    q.moveTo(X(bordaPz(G,.14,folga(.14))),Y(.14));
-    for (let i=1;i<=60;i++){ const a = Math.PI*i/60, e = 2/G.fn, c = Math.cos(a), sn = Math.sin(a), vb = -Math.pow(sn,e), v = .14*(1-Math.min(1,sn*7))+vb, f = folga(v);
-      const u = Math.sign(c)*Math.pow(Math.abs(c),e); q.lineTo(X(u*(1+f)),Y(v < -.12 ? v*(1+f*.9) : v)); }
-    q.lineTo(X(-bordaPz(G,.14,folga(.14))),Y(.14));
+/* envoltória convexa: lateral + topo viram um contorno só, sem pontas nas têmporas */
+function envoltoria(p){
+  const q = [...p].sort((a,b) => a[0]-b[0] || a[1]-b[1]), vira = (o,a,b) => (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const meia = l => { const r = []; for (const x of l){ while (r.length>1 && vira(r[r.length-2],r[r.length-1],x)<=0) r.pop(); r.push(x); } r.pop(); return r; };
+  return [...meia(q),...meia([...q].reverse())];
+}
+const folgaPz = v => .008+.075*Math.min(1,Math.max(0,(-v-.12)/.45));
+/* domo = [altura da emenda, c1, c2, meio, c3, c4] em coordenadas da cabeça */
+function contornoPz(G,domo){
+  const base = bordaPz(G,.14,folgaPz(.14)), pts = [[base,.14],[-base,.14]];
+  for (let i=1;i<60;i++){ const a = Math.PI*i/60, e = 2/G.fn, c = Math.cos(a), sn = Math.sin(a), v = .14*(1-Math.min(1,sn*7))-Math.pow(sn,e), f = folgaPz(v);
+    pts.push([Math.sign(c)*Math.pow(Math.abs(c),e)*(1+f), v < -.12 ? v*(1+f*.9) : v]); }
+  if (domo){ const [v0,c1,c2,m,c3,c4] = domo, ponta = bordaPz(G,v0,folgaPz(v0)), B = (p,k) => { const j = 1-k; return [0,1].map(n => j*j*j*p[0][n]+3*j*j*k*p[1][n]+3*j*k*k*p[2][n]+k*k*k*p[3][n]); };
+    for (let i=0;i<=28;i++) pts.push(B([[-ponta,v0],c1,c2,m],i/28), B([m,c3,c4,[ponta,v0]],i/28)); }
+  const h = envoltoria(pts), n = h.length, ini = h.findIndex(p => p[0]===base && p[1]===.14), passo = h[(ini+1)%n][1]===.14 ? -1 : 1, borda = [];
+  for (let i=0;i<n;i++){ const p = h[(ini+passo*i+n*2)%n]; borda.push(p); if (p[0]===-base && p[1]===.14) break; }
+  return borda; /* da costeleta direita, por cima, até a esquerda */
+}
+function silhuetaPz(G,K,domo){
+  const {X,Y} = K, borda = contornoPz(G,domo);
+  return path(q => { borda.forEach(([u,v],i) => q[i?'lineTo':'moveTo'](X(u),Y(v)));
     for (const [u,v] of PZ_LINHA) q.lineTo(X(-u),Y(v));
     for (const [u,v] of [...PZ_LINHA].reverse()) q.lineTo(X(u),Y(v));
     q.closePath(); });
 }
-function lateralPezinho(G,s,K,alfa=1){
-  const {X,Y,fill} = K, p = silhuetaPz(G,K), de = -.46, ate = .13, col = s.corCabelo;
+/* parte de cima do mesmo contorno: recorte das texturas */
+function topoPz(G,K,domo,bolas=[]){
+  const {X,Y} = K, alto = contornoPz(G,domo).filter(p => p[1]<=-.6);
+  return path(q => { alto.forEach(([u,v],i) => q[i?'lineTo':'moveTo'](X(u),Y(v)));
+    q.quadraticCurveTo(X(-.86),Y(-.62),X(-.7),Y(-.6)); q.quadraticCurveTo(X(0),Y(-.75),X(.7),Y(-.6)); q.quadraticCurveTo(X(.86),Y(-.62),X(alto[0][0]),Y(alto[0][1])); q.closePath();
+    for (const [u,v,r] of bolas){ q.moveTo(X(u)+r*G.Rx*.95,Y(v)); q.ellipse(X(u),Y(v),r*G.Rx*.95,r*G.Ry*.95,0,0,TAU); } });
+}
+function lateralPezinho(G,s,K,alfa=1,domo){
+  const {X,Y,fill} = K, p = silhuetaPz(G,K,domo), de = -.46, ate = .13, col = s.corCabelo;
   g.save(); g.globalAlpha *= alfa;
   g.save(); g.beginPath(); g.rect(X(-2),Y(-2.4),G.Rx*4,Y(de)-Y(-2.4)); g.clip(); fill(p); g.restore();
-  /* costeleta: some na pele de cima para baixo */
-  for (const d of [-1,1]){ const c = shade(col,d<0?.04:-.08), q = g.createLinearGradient(0,Y(de),0,Y(ate));
+  /* costeleta: some na pele de cima para baixo; a emenda de cima é diluída */
+  for (const d of [-1,1]){ const c = shade(col,d<0?.04:-.08), q = g.createLinearGradient(0,Y(de),0,Y(ate)), em = g.createLinearGradient(0,Y(de-.2),0,Y(de));
+    em.addColorStop(0,c+'00'); em.addColorStop(1,c);
+    g.save(); g.beginPath(); g.rect(d<0?X(-2):X(0),Y(de-.2),G.Rx*2,Y(de)-Y(de-.2)+.6); g.clip(); g.fillStyle = em; g.fill(p); g.restore();
     q.addColorStop(0,c); q.addColorStop(.35,c+'c0'); q.addColorStop(.72,c+'48'); q.addColorStop(1,c+'00');
     g.save(); g.beginPath(); g.rect(d<0?X(-2):X(0),Y(de),G.Rx*2,Y(ate)-Y(de)); g.clip(); g.fillStyle = q; g.fill(p); g.restore(); }
   g.save(); g.clip(p); g.globalAlpha *= .5; for (let i=0;i<64;i++){ const d = i%2?1:-1; el(X(d*(.76+rnd(i+7)*.26)),Y(-.4+rnd(i*3+11)*.5),G.R*.01,G.R*.009,col); } g.restore();
@@ -828,8 +851,11 @@ function linhaPezinho(G,s,K,al=.8){
   g.save(); g.globalAlpha *= al; stroke(q => { pts.forEach(([u,v],i) => q[i?'lineTo':'moveTo'](X(-u),Y(v))); for (const [u,v] of [...pts].reverse()) q.lineTo(X(u),Y(v)); }, shade(s.corCabelo,-.1), G.R*.018); g.restore();
 }
 /* penteado repartido que para na costeleta, deixando o pezinho à mostra */
-function partedAlto(K){
-  K.shape(['M',-.99,-.46],['C',-1.1,-.94,-.6,-1.17,.02,-1.13],['C',.66,-1.16,1.1,-.92,.99,-.46],['L',.74,-.48],['Q',.72,-.6,.5,-.63],['Q',.2,-.67,.02,-.82],['Q',-.24,-.65,-.52,-.63],['Q',-.72,-.6,-.74,-.48]);
+const DOMO_PARTIDO = [-.46,[-1.1,-.94],[-.6,-1.17],[.02,-1.13],[.66,-1.16],[1.1,-.92]];
+function partedAlto(G,K){
+  const {X,Y,fill} = K, borda = contornoPz(G,DOMO_PARTIDO).filter(p => p[1]<=-.46);
+  fill(path(q => { borda.forEach(([u,v],i) => q[i?'lineTo':'moveTo'](X(u),Y(v)));
+    q.lineTo(X(-.74),Y(-.48)); q.quadraticCurveTo(X(-.72),Y(-.6),X(-.5),Y(-.63)); q.quadraticCurveTo(X(-.2),Y(-.67),X(-.02),Y(-.82)); q.quadraticCurveTo(X(.24),Y(-.65),X(.52),Y(-.63)); q.quadraticCurveTo(X(.72),Y(-.6),X(.74),Y(-.48)); q.closePath(); }));
 }
 /* cada corte: topo, largura, inclinação do volume e textura */
 const REDONDOS = {
@@ -863,14 +889,12 @@ function texturaRedonda(G,s,K,p,tipo,f){
 function degradeRedondo(G,s,K){
   const f = REDONDOS[s.cabelo]; if (!f || G.baby) return false;
   const {X,Y,shape,blob} = K, w = f.w, t = f.t+.07, l = f.l||0, R = G.R;
-  lateralPezinho(G,s,K);
-  const cw = w-.02, cmds = [['M',-1.0,-.52],['C',-cw,-.86,-cw*.56+l*.4,t,l,t],['C',cw*.56+l*.4,t,cw,-.86,1.0,-.52],['Q',.88,-.62,.7,-.6],['Q',0,-.75,-.7,-.6],['Q',-.88,-.62,-1.0,-.52]];
-  shape(...cmds);
+  const cw = w-.02, domo = [-.52,[-cw,-.86],[-cw*.56+l*.4,t],[l,t],[cw*.56+l*.4,t],[cw,-.86]];
+  lateralPezinho(G,s,K,1,domo);
   /* contorno fofo: bolinhas na borda deixam a silhueta irregular */
   const bolas = [];
   if (f.borda){ const n = 15; for (let i=0;i<=n;i++){ const a = Math.PI*(1+i/n), u = Math.cos(a)*(w-.16)+l*Math.pow(Math.sin(a),2), v = -.66+Math.sin(a)*(-.66-t-.1), r = f.borda*(.85+rnd(i+4)*.35); blob(u,v,r); bolas.push([u,v,r]); } }
-  const topoP = path(q => { q.moveTo(X(-1.0),Y(-.52)); q.bezierCurveTo(X(-cw),Y(-.86),X(-cw*.56+l*.4),Y(t),X(l),Y(t)); q.bezierCurveTo(X(cw*.56+l*.4),Y(t),X(cw),Y(-.86),X(1.0),Y(-.52)); q.quadraticCurveTo(X(.88),Y(-.62),X(.7),Y(-.6)); q.quadraticCurveTo(X(0),Y(-.75),X(-.7),Y(-.6)); q.quadraticCurveTo(X(-.88),Y(-.62),X(-1.0),Y(-.52)); q.closePath();
-    for (const [u,v,r] of bolas){ q.moveTo(X(u)+r*G.Rx*.95,Y(v)); q.ellipse(X(u),Y(v),r*G.Rx*.95,r*G.Ry*.95,0,0,TAU); } });
+  const topoP = topoPz(G,K,domo,bolas);
   texturaRedonda(G,s,K,topoP,f.tx,{...f,t});
   if (f.crista){ const alto = t-.28, c = [['M',-.48,-.72],['C',-.74,-1.2,-.45,alto,0,alto],['C',.45,alto,.74,-1.2,.48,-.72],['Q',0,-.82,-.48,-.72]]; shape(...c);
     if (f.crista==='molas') for (let i=0;i<=10;i++){ const a = Math.PI*(1+i/10); blob(Math.cos(a)*.44,-.9+Math.sin(a)*(-.9-alto-.08),.13); }
@@ -901,7 +925,7 @@ function pezinhoFrente(G,s,K,F){
   if (!CORTES_PZ.includes(h)) return;
   const claro = shade(s.corCabelo, s.corCabelo < '#555555' ? .34 : -.28);
   /* lateral cheia; o degradê fica só no pezinho */
-  const base = alfa => lateralPezinho(G,s,K,alfa), contorno = () => linhaPezinho(G,s,K);
+  const base = (alfa,domo) => lateralPezinho(G,s,K,alfa,domo), contorno = () => linhaPezinho(G,s,K);
   const risca = (a,b,w=.024) => stroke(q => { q.moveTo(X(a[0]),Y(a[1])); q.lineTo(X(b[0]),Y(b[1])); }, shade(s.pele,.06), R*w);
   const baixa = v => v<-.9 ? -.84+(v+.9)*.58 : v+.05; /* topo contido */
   const cacho = (u,v0,r,n) => { const v = baixa(v0); blob(u,v,r,r*.92); g.save(); g.globalAlpha *= .55; stroke(q => q.arc(X(u),Y(v),R*r*.55,rnd(n)*6,rnd(n)*6+3.8), claro, R*.019); g.restore(); };
@@ -920,11 +944,10 @@ function pezinhoFrente(G,s,K,F){
   if (h==='pztrancinha'){ base(.9);
     for (let j=0;j<2;j++) for (let i=0;i<7-j;i++){ const u = -.63+(i+j*.5)*.21, v = -.98-j*.2+u*u*.16; gomos([[u*.78,v-.14],[u,v+.05],[u*1.12+(i%2?.04:-.04),v+.26]],.082,.05,.085); }
     contorno(); return; }
-  if (h==='pzdread'){ base(.95);
+  if (h==='pzdread'){ base(.96,[-.52,[-1.06,-.96],[-.58,-1.2],[0,-1.2],[.58,-1.2],[1.06,-.96]]);
     /* cada dread tem sombra própria, para não virar massa única */
     const dread = (a,b,r,n) => { g.save(); g.globalAlpha *= .35; stroke(q => { q.moveTo(X(a[0]+.02),Y(a[1]+.045)); q.lineTo(X(b[0]+.02),Y(b[1]+.045)); }, '#000000', R*r*2.25); g.restore();
       mecha_(a,b,r,r*.82); g.save(); g.globalAlpha *= .55; for (let k=1;k<5;k++){ const t = k/5, u = a[0]+(b[0]-a[0])*t, v = a[1]+(b[1]-a[1])*t, an = Math.atan2((b[1]-a[1])*G.Ry,(b[0]-a[0])*G.Rx)+1.3+(rnd(n+k)-.5)*.5; stroke(q => { q.moveTo(X(u)-Math.cos(an)*R*r*.7,Y(v)-Math.sin(an)*R*r*.7); q.lineTo(X(u)+Math.cos(an)*R*r*.7,Y(v)+Math.sin(an)*R*r*.7); }, claro, R*.018); } g.restore(); };
-    shape(['M',-1.0,-.52],['C',-1.06,-.96,-.58,-1.2,0,-1.2],['C',.58,-1.2,1.06,-.96,1.0,-.52],['Q',.88,-.62,.7,-.6],['Q',0,-.75,-.7,-.6],['Q',-.88,-.62,-1.0,-.52]);
     for (let i=0;i<9;i++){ const u = -.86+i*.215; dread([u*.66,-1.17+u*u*.1],[u*1.1+(i%2?.03:-.03),-.84+u*u*.28+(i%2)*.05],.1,i*9); }
     for (let i=0;i<8;i++){ const u = -.64+i*.183; dread([u*.74,-1.0+u*u*.08],[u*1.1+(i%2?.05:-.04),-.62-rnd(i+23)*.07+u*u*.06],.09,i*13+3); }
     contorno(); return; }
@@ -940,16 +963,14 @@ function pezinhoFrente(G,s,K,F){
     for (let j=0;j<4;j++) for (let i=0;i<4-(j===3?1:0);i++) cacho(-.33+i*.22+(j===3?.11:0)+(j%2?.03:-.03),-.76-j*.22,.17,j*7+i);
     for (let i=0;i<4;i++) cacho(-.24+i*.16,-1.55+(i%2)*.05,.12,i+50);
     contorno(); return; }
-  if (h==='pzesponja'){ base(1);
-    shape(['M',-1.0,-.52],['C',-1.08,-1.02,-.58,-1.28,0,-1.27],['C',.58,-1.28,1.08,-1.02,1.0,-.52],['Q',.88,-.62,.7,-.6],['Q',0,-.75,-.7,-.6],['Q',-.88,-.62,-1.0,-.52]);
-    for (let i=0;i<17;i++){ const a = Math.PI*(1.04+i*.92/16); blob(Math.cos(a)*.9,-.78+Math.sin(a)*.44,.11); }
+  if (h==='pzesponja'){ base(1,[-.52,[-1.08,-1.02],[-.58,-1.28],[0,-1.27],[.58,-1.28],[1.08,-1.02]]);
+    for (let i=0;i<17;i++){ const a = Math.PI*(1.04+i*.92/16); blob(Math.cos(a)*.84,-.8+Math.sin(a)*.42,.11); }
     for (let i=0;i<46;i++){ const u = (rnd(i+7)*2-1)*.76, v = -.68-rnd(i*3+2)*.54*(1-u*u*.35); g.save(); g.globalAlpha *= .6; stroke(q => q.arc(X(u),Y(v),R*.05,rnd(i)*6,rnd(i)*6+4.2), i%2?claro:shade(s.corCabelo,-.35), R*.022); g.restore(); }
     contorno(); return; }
   /* máquina e waves: cúpula redonda com textura */
-  base(1);
-  const fm = {t:-1.1,w:1.02};
-  shape(['M',-1.0,-.52],['C',-1.0,-.86,-.56,-1.1,0,-1.1],['C',.56,-1.1,1.0,-.86,1.0,-.52],['Q',.88,-.62,.7,-.6],['Q',0,-.75,-.7,-.6],['Q',-.88,-.62,-1.0,-.52]);
-  const cupula = path(q => { q.moveTo(X(-1.0),Y(-.52)); q.bezierCurveTo(X(-1.0),Y(-.86),X(-.56),Y(-1.1),X(0),Y(-1.1)); q.bezierCurveTo(X(.56),Y(-1.1),X(1.0),Y(-.86),X(1.0),Y(-.52)); q.quadraticCurveTo(X(.88),Y(-.62),X(.7),Y(-.6)); q.quadraticCurveTo(X(0),Y(-.75),X(-.7),Y(-.6)); q.quadraticCurveTo(X(-.88),Y(-.62),X(-1.0),Y(-.52)); q.closePath(); });
+  const fm = {t:-1.1,w:1.02}, dm = [-.52,[-1.0,-.86],[-.56,-1.1],[0,-1.1],[.56,-1.1],[1.0,-.86]];
+  base(1,dm);
+  const cupula = topoPz(G,K,dm);
   texturaRedonda(G,s,K,cupula,h==='pzmaquina'?'pontos':'waves',fm);
   contorno();
   if (h==='pzmaquina'){ risca([-.72,-.68],[-.54,-.94],.026); risca([-.88,-.56],[-.74,-.71],.02); }
